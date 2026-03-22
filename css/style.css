@@ -1,0 +1,261 @@
+/* Pencil on engineering paper: graphite strokes, pale blue grid, one blue pencil accent. */
+:root {
+  --paper: #fbfaf6;
+  --sheet: #fffefb;
+  --grid: #e3eaf0;
+  --grid-major: #cbd8e3;
+  --ink: #2c2d30;
+  --ink-2: #4e5056;
+  --muted: #676a70;
+  --line: rgb(44 45 48 / 0.14);
+  --accent: #1f4f9e;
+  --ok: #2c6a3d;
+  --ok-bg: #e4efe2;
+  --bad: #a3322a;
+  --bad-bg: #f6e2de;
+  --open-bg: #eeeeeb;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.5 var(--serif);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; margin: 0; }
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+h3 { font-size: 18px; margin-bottom: 8px; }
+h4 { font-size: 15px; color: var(--ink-2); margin: 16px 0 4px; }
+p { margin: 0; }
+a { color: var(--accent); }
+
+button, select { font: inherit; font-size: 15px; color: var(--ink); }
+
+button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 6px;
+  background: var(--sheet);
+  cursor: pointer;
+  transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+}
+button:hover { background: #f1efe7; }
+button:active { transform: translateY(1px); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #193f80; }
+
+select {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 6px;
+  background: var(--sheet);
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  padding: 8px 12px;
+  background: var(--sheet);
+  border: 1.5px solid var(--accent);
+}
+.skip:focus { top: 8px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- page frame ---- */
+
+.masthead, nav, .layout, .foot {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.masthead { padding-top: 32px; }
+.masthead p { margin-top: 8px; color: var(--ink-2); max-width: 60ch; }
+
+.levels {
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.levels button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-height: 52px;
+  padding: 4px 12px;
+  border-color: var(--line);
+  text-align: left;
+}
+.levels button[aria-current] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.level-name { font-size: 15px; }
+.level-score { font: 13px var(--mono); color: var(--muted); }
+.levels .done .level-score { color: var(--ok); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.bench, .side > section {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+.side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+
+/* ---- brief and score ---- */
+
+.brief { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.brief p { margin-top: 4px; color: var(--ink-2); }
+.brief h2:focus { outline: none; } /* focused only so screen readers land on the new level */
+
+/* Golf scorecard: your count next to par, written in the margin */
+.score { display: flex; gap: 0; margin: 0; border: 1.5px solid var(--ink-2); border-radius: 6px; font-family: var(--mono); }
+.score div { padding: 4px 12px; text-align: center; }
+.score div + div { border-left: 1.5px solid var(--ink-2); }
+.score dt { font-size: 12px; color: var(--muted); }
+.score dd { margin: 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+.toolbar { display: flex; gap: 8px; margin: 16px 0 12px; flex-wrap: wrap; }
+
+/* ---- board ---- */
+
+.board-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--grid-major);
+  border-radius: 6px;
+  background: var(--paper);
+}
+#board { display: block; width: 100%; min-width: 600px; height: auto; user-select: none; }
+
+.grid-line { stroke: var(--grid); stroke-width: 1; }
+.grid-line.major { stroke: var(--grid-major); }
+
+.gate-body, .gate-lead, .wire-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gate-body { fill: rgb(255 254 251 / 0.85); }
+.gate-bubble { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.gate-label, .pin-label { font: 13px var(--mono); fill: var(--muted); }
+.pin-label { font-size: 18px; fill: var(--ink); }
+
+.gate { cursor: grab; touch-action: none; outline: none; }
+.gate:active { cursor: grabbing; }
+.focus-ring { fill: none; stroke: none; }
+.gate:focus-visible .focus-ring { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+
+.port { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; pointer-events: none; }
+.port.out { fill: var(--ink); }
+.port.armed { fill: var(--accent); stroke: var(--accent); r: 7; }
+.port-hit { fill: transparent; cursor: crosshair; }
+.port-hit:hover + .port, .port-hit:hover { stroke: var(--accent); }
+.port-hit:hover { fill: rgb(31 79 158 / 0.12); }
+#board.wiring .port.in { stroke: var(--accent); stroke-width: 2.5; }
+
+.wire-line { stroke-width: 1.75; opacity: 0.9; }
+.wire-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+.wire:hover .wire-line { stroke: var(--bad); stroke-dasharray: 6 4; }
+
+.status { min-height: 24px; margin-top: 12px; color: var(--ink-2); }
+
+/* ---- truth table ---- */
+
+.verdict { margin-bottom: 8px; color: var(--ink-2); }
+.verdict.solved { color: var(--ok); font-weight: 600; }
+.loop {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1.5px dashed var(--bad);
+  border-radius: 6px;
+  color: var(--bad);
+}
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 15px var(--mono); font-variant-numeric: tabular-nums; }
+th { font-weight: 500; font-size: 13px; color: var(--muted); text-align: center; padding: 4px 8px; border-bottom: 1.5px solid var(--ink-2); }
+td { text-align: center; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td.result { text-align: left; white-space: nowrap; }
+tr.ok td { background: var(--ok-bg); }
+tr.ok td.result { color: var(--ok); }
+tr.bad td { background: var(--bad-bg); }
+tr.bad td.result { color: var(--bad); }
+tr.open td { background: var(--open-bg); color: var(--muted); }
+
+.open-list { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* ---- keyboard wiring ---- */
+
+.wire-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+.wire-form label { display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.wire-form button { grid-column: 1 / -1; }
+
+.parts-list { list-style: none; margin: 0; padding: 0; font: 14px var(--mono); }
+.parts-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.parts-list li.empty { color: var(--muted); }
+.parts-list button { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.hint { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+.foot { padding-top: 24px; padding-bottom: 40px; font-size: 14px; }
+
+/* ---- tests page ---- */
+
+.tests { max-width: 860px; margin: 0 auto; padding: 32px 24px; }
+.tests p { margin-top: 8px; }
+.tests ol { margin-top: 16px; padding-left: 24px; font: 14px/1.6 var(--mono); }
+.tests .pass { color: var(--ok); }
+.tests .fail { color: var(--bad); }
+
+/* ---- small screens and motion ---- */
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .masthead, nav, .layout, .foot { padding-left: 12px; padding-right: 12px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+  .bench, .side > section { padding: 16px; }
+  .brief { flex-direction: column; }
+  .levels button { flex: 1 1 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  button:active { transform: none; }
+}
