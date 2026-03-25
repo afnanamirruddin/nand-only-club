@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAND only club: tests</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="tests">
+    <h1>Circuit tests</h1>
+    <p>The same cases that <code>node --test</code> runs, run here in your browser.</p>
+    <p id="summary" role="status">Running</p>
+    <ol id="results"></ol>
+  </main>
+  <script type="module">
+    import { CASES } from './tests/cases.js';
+
+    // A tiny stand-in for node:assert/strict with the three calls the cases use.
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const fail = (msg, a, b) => { throw new Error(`${msg}: got ${JSON.stringify(a)}, expected ${JSON.stringify(b)}`); };
+    const t = {
+      equal: (a, b, msg = 'not equal') => { if (a !== b) fail(msg, a, b); },
+      deepEqual: (a, b, msg = 'not deep equal') => { if (!same(a, b)) fail(msg, a, b); },
+      ok: (v, msg = 'not truthy') => { if (!v) fail(msg, v, true); },
+    };
+
+    const list = document.getElementById('results');
+    let passed = 0;
+    for (const [name, fn] of CASES) {
+      const li = document.createElement('li');
+      try {
+        fn(t);
+        passed++;
+        li.className = 'pass';
+        li.textContent = `✓ pass: ${name}`;
+      } catch (err) {
+        li.className = 'fail';
+        li.textContent = `✗ fail: ${name} (${err.message})`;
+      }
+      list.append(li);
+    }
+    document.getElementById('summary').textContent = `${passed} of ${CASES.length} passed`;
+  </script>
+</body>
+</html>
