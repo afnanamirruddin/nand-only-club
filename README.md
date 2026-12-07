@@ -1,6 +1,6 @@
 # NAND only club
 
-[![tests](https://github.com/afnanamirruddin/nand-only-club/actions/workflows/tests.yml/badge.svg)](https://github.com/afnanamirruddin/nand-only-club/actions/workflows/tests.yml)
+[![tests](https://github.com/byafnan/nand-only-club/actions/workflows/tests.yml/badge.svg)](https://github.com/byafnan/nand-only-club/actions/workflows/tests.yml)
 
 A small browser puzzle about universal gates. You get one kind of gate (NAND, or NOR in the last level) and have to wire it into NOT, AND, OR, XOR and a half adder. It is plain HTML, CSS and JavaScript modules: no build step, no libraries, nothing loaded from a CDN.
 
