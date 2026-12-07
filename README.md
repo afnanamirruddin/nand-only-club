@@ -4,6 +4,8 @@
 
 A small browser puzzle about universal gates. You get one kind of gate (NAND, or NOR in the last level) and have to wire it into NOT, AND, OR, XOR and a half adder. It is plain HTML, CSS and JavaScript modules: no build step, no libraries, nothing loaded from a CDN.
 
+**Play it:** https://byafnan.github.io/nand-only-club/
+
 ![The half adder level solved in five NAND gates, with every truth table row marked as a match](docs/screenshot.png)
 
 ## How to play
